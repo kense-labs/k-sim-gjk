@@ -1,7 +1,7 @@
 namespace sim_gjk;
 
 import std;
-import .internal.core;
+import .internal.sim_gjk_core;
 
 struct ConvexPair {
     ax:  i64 = 0,
@@ -31,8 +31,8 @@ fn distance_between(req: ConvexPair&) -> GjkResult {
     if req.ahx < 0 || req.ahy < 0 || req.bhx < 0 || req.bhy < 0 {
         return GjkResult { ok: false, rc: 1, .. };
     }
-    let gx = core::axis_gap(req.ax, req.ahx, req.bx, req.bhx);
-    let gy = core::axis_gap(req.ay, req.ahy, req.by, req.bhy);
+    let gx = sim_gjk_core::axis_gap(req.ax, req.ahx, req.bx, req.bhx);
+    let gy = sim_gjk_core::axis_gap(req.ay, req.ahy, req.by, req.bhy);
     let gap = gx + gy;
     return GjkResult { ok: true, rc: 0, separated: gap > 0, gap_l1: gap };
 }

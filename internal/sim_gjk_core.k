@@ -1,4 +1,4 @@
-namespace core;
+namespace sim_gjk_core;
 
 import std;
 

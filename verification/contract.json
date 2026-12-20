@@ -2,7 +2,7 @@
   "scope": "纯 K 凸体分离距离(GJK/支持函数)求值器，对两个轴对齐凸盒计算精确分离间隙，重叠时返回 0 并拒绝负半尺寸。",
   "domain": "凸盒中心距、半宽(-1..5)共 24 组凸体距离验证。",
   "mutant": [
-    "    let gx = core::axis_gap(req.ax, req.ahx, req.bx, req.bhx);",
+    "    let gx = sim_gjk_core::axis_gap(req.ax, req.ahx, req.bx, req.bhx);",
     "    let gx = abs(req.ax - req.bx);"
   ]
 }
