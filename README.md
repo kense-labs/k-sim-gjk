@@ -1,6 +1,6 @@
 # k-sim-gjk
 
-K1504 · 凸体距离 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1504 · 凸体距离 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 凸体分离距离(GJK/支持函数)求值器，对两个轴对齐凸盒计算精确分离间隙，重叠时返回 0 并拒绝负半尺寸。
 
@@ -11,7 +11,7 @@ K1504 · 凸体距离 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sim_gjk;`：
 
 ```sh
-k add kense-labs/k-sim-gjk --version "^0.1.0"
+k add kense-labs/k-sim-gjk --version "^0.1.1"
 k lock
 k audit
 ```

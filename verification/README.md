@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `1c26f93dd72ee510f068bc1cce80ba555be6e65f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f60611b7d5ceec73c24ae44ef70efad4cba7dde0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K 凸体分离距离(GJK/支持函数)求值器，对两个轴对齐凸盒计算精确分离间隙，重叠时返回 0 并拒绝负半尺寸。
 - [独立判据及枚举](model.k) 生成 6 个观察值，期望为真的有 3 个，为假的有 3 个。
 - 输入边界为凸盒中心距、半宽(-1..5)共 24 组凸体距离验证。
-- 契约文件 SHA-256 为 `507df798eedd9607ca6af125e0761c06e132449736212eeb44bb29d0e29174fb`。
+- 契约文件 SHA-256 为 `ac2fdeec5e16b5eb8e1e5b23642f89b1c425fe4f7f1e37c20573b57f48816254`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let gx = core::axis_gap(req.ax, req.ahx, req.bx, req.bhx);` 改为 `    let gx = abs(req.ax - req.bx);` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let gx = sim_gjk_core::axis_gap(req.ax, req.ahx, req.bx, req.bhx);` 改为 `    let gx = abs(req.ax - req.bx);` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
