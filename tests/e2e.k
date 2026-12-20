@@ -10,5 +10,8 @@ fn main() {
     let e = sim_gjk::distance_between(bad);
     assert(!e.ok && e.rc == 1);
     assert(sim_gjk::gjk_diagnostic(e.rc) == "negative_convex_extent");
+    assert(sim_gjk::gjk_diagnostic(0) == "ok");
+    assert(sim_gjk::gjk_diagnostic(1) == "negative_convex_extent");
+    assert(sim_gjk::gjk_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
