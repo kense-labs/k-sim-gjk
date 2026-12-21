@@ -21,13 +21,13 @@ struct GjkResult {
     gap_l1:    i64  = 0,
 }
 
-fn gjk_diagnostic(rc: i64) -> const u8[:] {
+inline fn gjk_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_convex_extent"; }
     return "unknown_error";
 }
 
-fn distance_between(req: ConvexPair&) -> GjkResult {
+inline fn distance_between(req: ConvexPair&) -> GjkResult {
     if req.ahx < 0 || req.ahy < 0 || req.bhx < 0 || req.bhy < 0 {
         return GjkResult { ok: false, rc: 1, .. };
     }
